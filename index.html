@@ -3,29 +3,172 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Viral Video Mini App</title>
+    <title>ভাইরাল ভিডিও লিংক</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <!-- Adsgram Script -->
     <script src="https://sad.adsgram.ai/js/sad.min.js"></script>
     <style>
-        body { background: #121629; color: #FFF; font-family: Arial, sans-serif; padding: 15px; text-align: center; }
-        .header { background: #4f66e5; padding: 15px; border-radius: 10px; margin-bottom: 20px; }
-        .card { background: #1e2538; padding: 15px; border-radius: 10px; text-align: left; }
-        .btn { width: 100%; padding: 12px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { background-color: #f4f6fc; color: #1e293b; padding: 12px; }
+
+        /* Header UI */
+        .app-header {
+            background: linear-gradient(135deg, #4f46e5, #3b82f6);
+            color: white;
+            padding: 16px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(79, 70, 229, 0.25);
+        }
+        .app-header .icon { font-size: 32px; }
+        .app-header h1 { font-size: 18px; font-weight: 700; }
+        .app-header p { font-size: 12px; opacity: 0.9; margin-top: 2px; }
+
+        /* Section Titles */
+        .section-header { display: flex; align-items: center; gap: 8px; margin: 15px 0 10px 0; }
+        .badge { background: #fef3c7; color: #d97706; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 6px; text-transform: uppercase; }
+        .section-title { font-size: 15px; font-weight: 700; color: #0f172a; }
+
+        /* Horizontal Scroll Grid (Trending) */
+        .trending-grid {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            scrollbar-width: none;
+        }
+        .trending-grid::-webkit-scrollbar { display: none; }
+
+        /* Card Component */
+        .card {
+            background: white;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            border: 1px solid #e2e8f0;
+            flex: 0 0 170px;
+        }
+        .card-full { width: 100%; margin-bottom: 15px; }
+
+        .thumbnail-box { position: relative; width: 100%; height: 110px; background: #000; }
+        .card-full .thumbnail-box { height: 180px; }
+        .thumbnail-img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .tag-rank {
+            position: absolute; top: 6px; left: 6px; background: rgba(0,0,0,0.6);
+            color: white; font-size: 10px; font-weight: bold; padding: 2px 6px; border-radius: 4px;
+        }
+
+        .card-body { padding: 10px; }
+        .post-title { font-size: 13px; font-weight: 700; color: #1e293b; margin-bottom: 8px; }
+
+        /* Progress Indicators */
+        .progress-bars { display: flex; gap: 4px; margin-bottom: 8px; }
+        .bar { flex: 1; height: 5px; background: #e2e8f0; border-radius: 3px; }
+        .bar.active { background: #f59e0b; }
+
+        /* Action Buttons */
+        .btn {
+            width: 100%; padding: 9px; border: none; border-radius: 8px;
+            font-size: 12px; font-weight: 700; cursor: pointer; text-align: center;
+        }
         .btn-ad { background: #3b82f6; color: white; }
         .btn-unlock { background: #10b981; color: white; display: none; }
+
+        /* Categories Bar */
+        .categories { display: flex; gap: 8px; overflow-x: auto; margin: 15px 0; scrollbar-width: none; }
+        .cat-chip { background: #e2e8f0; color: #475569; padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+        .cat-chip.active { background: #3b82f6; color: white; }
     </style>
 </head>
 <body>
-    <div class="header">
-        <h2>🔒 Telegram Mini App</h2>
-        <p>ভিডিও লিংক আনলক করতে ৩টি অ্যাড দেখুন</p>
+
+    <!-- App Header -->
+    <div class="app-header">
+        <div class="icon">🔒</div>
+        <div>
+            <h1>Telegram Mini App</h1>
+            <p>অ্যাড দেখে কনটেন্ট আনলক করুন</p>
+        </div>
     </div>
 
-    <div class="card">
-        <h3>📹 Cute Video Post ID :80</h3>
-        <button id="ad-btn" class="btn btn-ad" onclick="watchAd()">Watch Ads (<span id="ad-count">0</span>/3)</button>
-        <button id="unlock-btn" class="btn btn-unlock" onclick="openLink()">Watch Now 🎬</button>
+    <!-- Section: Trending -->
+    <div class="section-header">
+        <span class="badge">TRENDING</span>
+        <span class="section-title">আজকের টপ ⬇️</span>
+    </div>
+
+    <div class="trending-grid">
+
+        <!-- Video Post ID: 80 -->
+        <div class="card">
+            <div class="thumbnail-box">
+                <span class="tag-rank">#1</span>
+                <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?w=400&q=80" class="thumbnail-img">
+            </div>
+            <div class="card-body">
+                <div class="post-title">Cute Video Post ID :80</div>
+                <div class="progress-bars">
+                    <div id="bar-80-1" class="bar"></div>
+                    <div id="bar-80-2" class="bar"></div>
+                    <div id="bar-80-3" class="bar"></div>
+                </div>
+                <button id="ad-btn-80" class="btn btn-ad" onclick="watchAd('80', 'https://playmogo.com/d/s9zm7ohmont6')">Watch Ads (<span id="count-80">0</span>/3)</button>
+                <button id="unlock-btn-80" class="btn btn-unlock" onclick="openLink('https://playmogo.com/d/s9zm7ohmont6')">Watch Now</button>
+            </div>
+        </div>
+
+        <!-- Video Post ID: 79 -->
+        <div class="card">
+            <div class="thumbnail-box">
+                <span class="tag-rank">#2</span>
+                <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=400&q=80" class="thumbnail-img">
+            </div>
+            <div class="card-body">
+                <div class="post-title">Cute Video Post ID :79</div>
+                <div class="progress-bars">
+                    <div id="bar-79-1" class="bar"></div>
+                    <div id="bar-79-2" class="bar"></div>
+                    <div id="bar-79-3" class="bar"></div>
+                </div>
+                <button id="ad-btn-79" class="btn btn-ad" onclick="watchAd('79', 'https://YOUR_NEW_VIDEO_LINK_79')">Watch Ads (<span id="count-79">0</span>/3)</button>
+                <button id="unlock-btn-79" class="btn btn-unlock" onclick="openLink('https://YOUR_NEW_VIDEO_LINK_79')">Watch Now</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Category Selector -->
+    <div class="categories">
+        <div class="cat-chip active">All</div>
+        <div class="cat-chip">বাচ্চাদের ভিডিও</div>
+        <div class="cat-chip">ভাইরাল ফানি</div>
+    </div>
+
+    <!-- Section: Library -->
+    <div class="section-header">
+        <span class="badge">LIBRARY</span>
+        <span class="section-title">সব কনটেন্ট</span>
+    </div>
+
+    <!-- Video Post ID: 80 Large Banner -->
+    <div class="card card-full">
+        <div class="thumbnail-box">
+            <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?w=800&q=80" class="thumbnail-img">
+        </div>
+        <div class="card-body">
+            <div class="post-title">Cute Video Post ID :80</div>
+            <div class="progress-bars">
+                <div id="bar-80b-1" class="bar"></div>
+                <div id="bar-80b-2" class="bar"></div>
+                <div id="bar-80b-3" class="bar"></div>
+            </div>
+            <button id="ad-btn-80b" class="btn btn-ad" onclick="watchAd('80b', 'https://playmogo.com/d/s9zm7ohmont6')">Watch Ads (<span id="count-80b">0</span>/3)</button>
+            <button id="unlock-btn-80b" class="btn btn-unlock" onclick="openLink('https://playmogo.com/d/s9zm7ohmont6')">Watch Now</button>
+        </div>
     </div>
 
     <script>
@@ -34,40 +177,54 @@
             window.Telegram.WebApp.expand();
         }
 
-        let adWatchCount = 0;
-        
-        // নতুন Adsgram Block ID: 44422
+        let adCounts = {};
+
+        // Adsgram Block ID Setup
         const AdController = window.Adsgram ? window.Adsgram.init({ blockId: "44422" }) : null;
 
-        function watchAd() {
+        function watchAd(id, targetUrl) {
+            if (!adCounts[id]) adCounts[id] = 0;
+
             if (!AdController) {
-                adWatchCount++;
-                updateUI();
+                // Test mode increment if Adsgram fails to load
+                adCounts[id]++;
+                updateCardUI(id);
                 return;
             }
 
             AdController.show().then((result) => {
-                adWatchCount++;
-                updateUI();
-            }).catch((result) => {
-                alert("বিজ্ঞাপনটি পুরোপুরি শেষ না করলে লিংক আনলক হবে না!");
+                adCounts[id]++;
+                updateCardUI(id);
+            }).catch((error) => {
+                alert("বিজ্ঞাপন সম্পূর্ণ না দেখলে ভিডিও লিংক আনলক হবে না!");
             });
         }
 
-        function updateUI() {
-            document.getElementById("ad-count").innerText = adWatchCount;
-            if (adWatchCount >= 3) {
-                document.getElementById("ad-btn").style.display = "none";
-                document.getElementById("unlock-btn").style.display = "block";
+        function updateCardUI(id) {
+            let count = adCounts[id];
+            
+            // Update counter text
+            let countSpan = document.getElementById(`count-${id}`);
+            if(countSpan) countSpan.innerText = count;
+
+            // Update Progress Bars
+            for(let i = 1; i <= count && i <= 3; i++) {
+                let bar = document.getElementById(`bar-${id}-${i}`);
+                if(bar) bar.classList.add('active');
+            }
+
+            // Unlock Button
+            if (count >= 3) {
+                document.getElementById(`ad-btn-${id}`).style.display = 'none';
+                document.getElementById(`unlock-btn-${id}`).style.display = 'block';
             }
         }
 
-        function openLink() {
-            const videoUrl = "https://playmogo.com/d/s9zm7ohmont6";
+        function openLink(url) {
             if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.openLink) {
-                window.Telegram.WebApp.openLink(videoUrl);
+                window.Telegram.WebApp.openLink(url);
             } else {
-                window.open(videoUrl, "_blank");
+                window.open(url, "_blank");
             }
         }
     </script>
