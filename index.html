@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viral Video Mini App</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script src="https://adsgram.ai/js/adsgram-ad-controller.js"></script>
+    <style>
+        body { background: #121629; color: #fff; font-family: Arial, sans-serif; padding: 15px; text-align: center; }
+        .header { background: #4f46e5; padding: 15px; border-radius: 10px; margin-bottom: 20px; }
+        .card { background: #1e2538; padding: 15px; border-radius: 10px; text-align: left; }
+        .btn { width: 100%; padding: 12px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+        .btn-ad { background: #3b82f6; color: white; }
+        .btn-unlock { background: #10b981; color: white; display: none; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h2>🔒 Telegram Mini App</h2>
+        <p>ভিডিও লিংক আনলক করতে ৩টি অ্যাড দেখুন</p>
+    </div>
+    <div class="card">
+        <h3>Cute Video Post ID :80</h3>
+        <button id="ad-btn" class="btn btn-ad" onclick="watchAd()">Watch Ads (<span id="ad-count">0</span>/3)</button>
+        <button id="unlock-btn" class="btn btn-unlock" onclick="openLink()">Watch Now 🎬</button>
+    </div>
+    <script>
+        if (window.Telegram && window.Telegram.WebApp) {
+            window.Telegram.WebApp.ready();
+            window.Telegram.WebApp.expand();
+        }
+        let adWatchCount = 0;
+        const AdController = window.Adsgram ? window.Adsgram.init({ blockId: "YOUR_ADSGRAM_BLOCK_ID" }) : null;
+
+        function watchAd() {
+            if (!AdController) {
+                adWatchCount++;
+                updateUI();
+                return;
+            }
+            AdController.show().then((result) => {
+                adWatchCount++;
+                updateUI();
+            }).catch((result) => {
+                alert("বিজ্ঞাপনটি পুরোপুরি শেষ না করলে লিংক আনলক হবে না!");
+            });
+        }
+        function updateUI() {
+            document.getElementById('ad-count').innerText = adWatchCount;
+            if (adWatchCount >= 3) {
+                document.getElementById('ad-btn').style.display = 'none';
+                document.getElementById('unlock-btn').style.display = 'block';
+            }
+        }
+        function openLink() {
+            window.location.href = "https://t.me/your_channel_link";
+        }
+    </script>
+</body>
+</html>
