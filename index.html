@@ -5,10 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Viral Video Mini App</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    <script src="https://adsgram.ai/js/adsgram-ad-controller.js"></script>
+    <!-- Adsgram Script -->
+    <script src="https://sad.adsgram.ai/js/sad.min.js"></script>
     <style>
-        body { background: #121629; color: #fff; font-family: Arial, sans-serif; padding: 15px; text-align: center; }
-        .header { background: #4f46e5; padding: 15px; border-radius: 10px; margin-bottom: 20px; }
+        body { background: #121629; color: #FFF; font-family: Arial, sans-serif; padding: 15px; text-align: center; }
+        .header { background: #4f66e5; padding: 15px; border-radius: 10px; margin-bottom: 20px; }
         .card { background: #1e2538; padding: 15px; border-radius: 10px; text-align: left; }
         .btn { width: 100%; padding: 12px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; margin-top: 10px; }
         .btn-ad { background: #3b82f6; color: white; }
@@ -20,18 +21,23 @@
         <h2>🔒 Telegram Mini App</h2>
         <p>ভিডিও লিংক আনলক করতে ৩টি অ্যাড দেখুন</p>
     </div>
+
     <div class="card">
-        <h3>Cute Video Post ID :80</h3>
+        <h3>📹 Cute Video Post ID :80</h3>
         <button id="ad-btn" class="btn btn-ad" onclick="watchAd()">Watch Ads (<span id="ad-count">0</span>/3)</button>
         <button id="unlock-btn" class="btn btn-unlock" onclick="openLink()">Watch Now 🎬</button>
     </div>
+
     <script>
         if (window.Telegram && window.Telegram.WebApp) {
             window.Telegram.WebApp.ready();
             window.Telegram.WebApp.expand();
         }
+
         let adWatchCount = 0;
-        const AdController = window.Adsgram ? window.Adsgram.init({ blockId: "YOUR_ADSGRAM_BLOCK_ID" }) : null;
+        
+        // Adsgram Block ID: 44420
+        const AdController = window.Adsgram ? window.Adsgram.init({ blockId: "44420" }) : null;
 
         function watchAd() {
             if (!AdController) {
@@ -39,6 +45,7 @@
                 updateUI();
                 return;
             }
+
             AdController.show().then((result) => {
                 adWatchCount++;
                 updateUI();
@@ -46,15 +53,22 @@
                 alert("বিজ্ঞাপনটি পুরোপুরি শেষ না করলে লিংক আনলক হবে না!");
             });
         }
+
         function updateUI() {
-            document.getElementById('ad-count').innerText = adWatchCount;
+            document.getElementById("ad-count").innerText = adWatchCount;
             if (adWatchCount >= 3) {
-                document.getElementById('ad-btn').style.display = 'none';
-                document.getElementById('unlock-btn').style.display = 'block';
+                document.getElementById("ad-btn").style.display = "none";
+                document.getElementById("unlock-btn").style.display = "block";
             }
         }
+
         function openLink() {
-            window.location.href = "https://t.me/your_channel_link";
+            const videoUrl = "https://playmogo.com/d/s9zm7ohmont6";
+            if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.openLink) {
+                window.Telegram.WebApp.openLink(videoUrl);
+            } else {
+                window.open(videoUrl, "_blank");
+            }
         }
     </script>
 </body>
